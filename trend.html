@@ -429,15 +429,15 @@ function drawChart(svg, M, series, days) {
 }
 
 // ---- 2. leader scoreboard: permanent staff only, always the past 7 days up to the latest day,
-// all sites added together (Dave, 21 Dec 2026). Follows the Team button, not the Range/Month buttons.
+// all sites added together (Dave, 21 Dec 2026). Not affected by any button at the top.
 function renderScore() {
   const b = asofI, a = Math.max(0, asofI - 6), per = {};
   for (const r of D.rows) { const p = D.people[r[0]];
-    if (r[1] >= a && r[1] <= b && p.pm && !p.x && (team === "all" || p.t === team)) (per[r[0]] = per[r[0]] || []).push(r); }
+    if (r[1] >= a && r[1] <= b && p.pm && !p.x ) (per[r[0]] = per[r[0]] || []).push(r); }
   const list = Object.entries(per).map(([pid, l]) => ({p: D.people[pid], t: sum(l)}))
     .sort((x, y) => y.t.C / y.t.n - x.t.C / x.t.n || y.t.C - x.t.C || x.p.l.localeCompare(y.p.l));
   document.getElementById("scoresub").innerHTML =
-    `${team === "all" ? "All Indonesia" : TNAME[team]}, <b>past 7 days: ${fDay(a)} – ${fDay(b)}</b>. Permanent staff only (position is not "Fundraiser"), all sites added together. ` +
+    `All Indonesia, <b>past 7 days: ${fDay(a)} – ${fDay(b)}</b>. The buttons at the top do not change this table. Permanent staff only (position is not "Fundraiser"), all sites added together. ` +
     `Highest sign-ups per day at the top. Sign-ups per day = sign-ups ÷ days they reported.`;
   const line = (cells, cls) => `<tr class="${cls}">${cells.map((c, k) => `<td${k === 1 ? ' style="text-align:left"' : ""}>${c}</td>`).join("")}</tr>`;
   let h = `<tr><th>#&nbsp; Name</th><th style="text-align:left">Team</th><th>Sign-ups (past 7 days)</th><th>Sign-ups / day</th></tr>`;
@@ -613,7 +613,7 @@ document.getElementById("how").innerHTML = [
   "Who to coach first: only people matched to a name with 3+ reports in the range. KPI score = average of (actual ÷ standard) over approaches/head, stop, present and close, each capped at 150%. Thirds are by rank within the team or country chosen.",
   "Month view: calendar months, split 1st–15th and 16th–end of month. This month and the four before it are kept.",
   "Earlier staff: people who have sent no report in the last 8 weeks. They count in their team's totals but are shown as one line, not by name, and are not ranked. Past months use each person's latest team, not the team they were in then.",
-  "Scoreboard: permanent staff only. Permanent = the person's Position in the latest monthly productivity report (Overall Report) is anything other than \"Fundraiser\" (Dave, 21 Dec 2026). It always covers the past 7 days up to the latest day (not the Range or Month buttons; the Team button applies). Each person's sign-ups are added up over every site they worked; sign-ups per day = sign-ups ÷ days they reported. Reports not matched to a name cannot be counted here.",
+  "Scoreboard: permanent staff only. Permanent = the person's Position in the latest monthly productivity report (Overall Report) is anything other than \"Fundraiser\" (Dave, 21 Dec 2026). It always covers the past 7 days up to the latest day and is not changed by any button at the top. Each person's sign-ups are added up over every site they worked; sign-ups per day = sign-ups ÷ days they reported. Reports not matched to a name cannot be counted here.",
   "Coaching lines come from the leaders' team sheet of 8–9 Dec 2026.",
   "Weeks run Monday to Sunday. Numbers are as the fundraisers sent them; nothing is corrected.",
 ].map(s => `<li>${s}</li>`).join("");
